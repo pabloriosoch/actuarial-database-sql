@@ -57,3 +57,36 @@ insert into users (nombre, apellido, fechanacimiento, dni, antiguedadcarnet, cod
 ('Carmen', 'Vidal', '1968-06-18', '00998877V', 38, '00005');
 
 
+      -- -----------------------------------------------------------------------------
+      -- 3. INSERCIÓN: coberturas (Catálogo de Garantías)
+      -- -----------------------------------------------------------------------------
+      -- EXPLICACIÓN DEL MODELO TÉCNICO:
+      -- Esta tabla actúa como maestro o diccionario de coberturas que la compañía ofrece.
+      -- No depende de ninguna otra tabla previa, por lo que se puebla antes de asignar
+      -- contratos específicos.
+      --
+      -- DECISIONES Y CAMPOS:
+      -- 1. CÓDIGO NEMOTÉCNICO (codigo):
+      --    - Claves estandarizadas en mayúsculas (ej. 'RC_OBLIG', 'LUNAS', 'TODO_RIESGO')
+      --      que permiten filtrar en consultas analíticas sin lidiar con variaciones de texto.
+      --    - Respeta la restricción UNIQUE definida en el esquema DDL.
+      --
+      -- 2. DESCRIPCIÓN COMERCIAL (nombre):
+      --    - Etiqueta legible destinada a la documentación contractual y atención al cliente.
+      --
+      -- 3. LÍMITE DE INDEMNIZACIÓN (limite_indemnizacion):
+      --    - Capital máximo asegurado / suma asegurada por evento.
+      --    - Las coberturas de Responsabilidad Civil cuentan con límites legales elevados
+      --      (50.000.000,00 €) para daños corporales/materiales a terceros.
+      --    - Coberturas específicas como Lunas, Robo, Incendio o Daños Propios tienen
+      --      topes monetarios acordes al valor medio de reposición o reparación del vehículo.
+      --    - Todos los valores son estrictamente mayores que 0, cumpliendo 'check_indemnizacion'.
+      -- -----------------------------------------------------------------------------
+
+INSERT INTO coberturas (codigo, nombre, limite_indemnizacion) VALUES
+('RC_OBLIG', 'Responsabilidad Civil Obligatoria', 50000000.00),
+('RC_VOLUNT', 'Responsabilidad Civil Voluntaria', 50000000.00),
+('LUNAS', 'Rotura de Lunas', 3000.00),
+('ROBO', 'Robo Total y Parcial', 30000.00),
+('INCENDIO', 'Incendio del Vehículo', 30000.00),
+('TODO_RIESGO', 'Daños Propios (Todo Riesgo)', 50000.00);
