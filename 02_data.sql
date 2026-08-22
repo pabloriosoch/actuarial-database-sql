@@ -58,35 +58,31 @@ insert into users (nombre, apellido, fechanacimiento, dni, antiguedadcarnet, cod
 
 
       -- -----------------------------------------------------------------------------
-      -- 3. INSERCIÓN: coberturas (Catálogo de Garantías)
+      -- 3. INSERCIÓN: coberturas (Catálogo Oficial de Garantías)
       -- -----------------------------------------------------------------------------
-      -- EXPLICACIÓN DEL MODELO TÉCNICO:
-      -- Esta tabla actúa como maestro o diccionario de coberturas que la compañía ofrece.
-      -- No depende de ninguna otra tabla previa, por lo que se puebla antes de asignar
-      -- contratos específicos.
+      -- EXPLICACIÓN DEL MODELO DE NEGOCIO Y TÉCNICO:
+      -- Esta tabla define el catálogo maestro de coberturas que la entidad aseguradora
+      -- pone a disposición para estructurar las pólizas de autos.
       --
-      -- DECISIONES Y CAMPOS:
-      -- 1. CÓDIGO NEMOTÉCNICO (codigo):
-      --    - Claves estandarizadas en mayúsculas (ej. 'RC_OBLIG', 'LUNAS', 'TODO_RIESGO')
-      --      que permiten filtrar en consultas analíticas sin lidiar con variaciones de texto.
-      --    - Respeta la restricción UNIQUE definida en el esquema DDL.
+      -- 1. IDENTIFICADORES NEMOTÉCNICOS (codigo):
+      --    - Se emplean siglas y términos estándar del mercado español ('RCO', 'RCV',
+      --      'LUNAS', 'ROBO', 'INCENDIO', 'TODORIESGO') para simplificar las condiciones
+      --      de filtrado, evitar errores tipográficos en queries analíticas y garantizar
+      --      la unicidad del catálogo (restricción UNIQUE).
       --
-      -- 2. DESCRIPCIÓN COMERCIAL (nombre):
-      --    - Etiqueta legible destinada a la documentación contractual y atención al cliente.
-      --
-      -- 3. LÍMITE DE INDEMNIZACIÓN (limite_indemnizacion):
-      --    - Capital máximo asegurado / suma asegurada por evento.
-      --    - Las coberturas de Responsabilidad Civil cuentan con límites legales elevados
-      --      (50.000.000,00 €) para daños corporales/materiales a terceros.
-      --    - Coberturas específicas como Lunas, Robo, Incendio o Daños Propios tienen
-      --      topes monetarios acordes al valor medio de reposición o reparación del vehículo.
-      --    - Todos los valores son estrictamente mayores que 0, cumpliendo 'check_indemnizacion'.
+      -- 2. LÍMITES DE INDEMNIZACIÓN Y CAPITALES ASEGURADOS (limite_indemnizacion):
+      --    - Responsabilidad Civil (RCO / RCV): Fijadas en 50.000.000,00 € para reflejar
+      --      el límite legal de cobertura frente a daños corporales y materiales a terceros.
+      --    - Coberturas Materiales y Daños Propios (LUNAS, ROBO, INCENDIO, TODORIESGO):
+      --      Fijadas entre 3.000,00 € y 50.000,00 € en función del valor medio de reposición,
+      --      reparación de lunas/sensores y valor venal/nuevo de los vehículos asegurados.
+      --    - Todos los importes cumplen con la restricción 'check_indemnizacion' (> 0).
       -- -----------------------------------------------------------------------------
 
 INSERT INTO coberturas (codigo, nombre, limite_indemnizacion) VALUES
-('RC_OBLIG', 'Responsabilidad Civil Obligatoria', 50000000.00),
-('RC_VOLUNT', 'Responsabilidad Civil Voluntaria', 50000000.00),
-('LUNAS', 'Rotura de Lunas', 3000.00),
-('ROBO', 'Robo Total y Parcial', 30000.00),
-('INCENDIO', 'Incendio del Vehículo', 30000.00),
-('TODO_RIESGO', 'Daños Propios (Todo Riesgo)', 50000.00);
+('RCO', 'Responsabilidad civil obligatoria', 50000000.00),
+('RCV', 'Responsabilidad civil voluntaria', 50000000.00),
+('LUNAS', 'Rotura de lunas', 3000.00),
+('ROBO', 'Robo total o parcial', 30000.00),
+('INCENDIO', 'Incendio del vehículo', 30000.00),
+('TODORIESGO', 'Daños propios (todo riesgo)', 50000.00);
